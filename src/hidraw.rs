@@ -253,6 +253,7 @@ mod tests {
             fs::create_dir_all(&dir).unwrap();
             fs::write(dir.join("uevent"), uevent).unwrap();
         };
+        // ast-grep-ignore: no-escaped-newline
         let ours = "DRIVER=hid-generic\nHID_ID=0003:00000DB0:00000076\nHID_NAME=MSI MYSTIC LIGHT\n";
         node("hidraw10", ours);
         node("hidraw2", ours);

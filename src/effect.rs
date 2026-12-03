@@ -10,6 +10,7 @@ use crate::report::{Brightness, Direction, Lighting, Mode, PALETTE_SLOTS, Source
 /// One lighting effect with its settings.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "effect", rename_all = "snake_case", deny_unknown_fields)]
+// ast-grep-ignore: serde-buffered-input
 pub enum Effect {
     /// LEDs off.
     Off,

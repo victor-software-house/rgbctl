@@ -417,6 +417,7 @@ mod tests {
     }
 
     fn saved_off() -> FeatureReport {
+        // ast-grep-ignore: include-parent-path
         parse_dump(include_str!("../tests/fixtures/report-0x50-off.txt"))
     }
 

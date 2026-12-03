@@ -219,8 +219,8 @@ unsafe impl Ioctl for Feature<'_> {
     }
 
     #[expect(unsafe_code, reason = "the trait declares this method unsafe")]
-    unsafe fn output_from_ptr(output: IoctlOutput, _: *mut c_void) -> Result<usize, Errno> {
-        usize::try_from(output).ok().ok_or(Errno::RANGE)
+    unsafe fn output_from_ptr(out: IoctlOutput, _: *mut c_void) -> Result<usize, Errno> {
+        usize::try_from(out).ok().ok_or(Errno::RANGE)
     }
 }
 
@@ -253,6 +253,7 @@ mod tests {
             fs::create_dir_all(&dir).unwrap();
             fs::write(dir.join("uevent"), uevent).unwrap();
         };
+        // ast-grep-ignore: no-escaped-newline -- TODO(#22)
         let ours = "DRIVER=hid-generic\nHID_ID=0003:00000DB0:00000076\nHID_NAME=MSI MYSTIC LIGHT\n";
         node("hidraw10", ours);
         node("hidraw2", ours);

@@ -10,6 +10,7 @@ use crate::report::{Brightness, Direction, Lighting, Mode, PALETTE_SLOTS, Source
 /// One lighting effect with its settings.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "effect", rename_all = "snake_case", deny_unknown_fields)]
+// ast-grep-ignore: serde-buffered-input -- TODO(#22)
 pub enum Effect {
     /// LEDs off.
     Off,
@@ -75,14 +76,33 @@ impl Effect {
     /// [`TooManyColors`] for a wave of more than four colours.
     pub fn check(&self) -> Result<(), TooManyColors> {
         match self {
-            Self::Wave { colors, .. } if colors.len() > PALETTE_SLOTS => {
-                Err(TooManyColors(colors.len()))
-            }
+            Self::Wave {
+                colors,
+                brightness: _,
+                speed: _,
+                direction: _,
+            } if colors.len() > PALETTE_SLOTS => Err(TooManyColors(colors.len())),
             Self::Off
-            | Self::Static { .. }
-            | Self::Breathing { .. }
-            | Self::Wave { .. }
-            | Self::Rainbow { .. } => Ok(()),
+            | Self::Static {
+                color: _,
+                brightness: _,
+            }
+            | Self::Breathing {
+                color: _,
+                brightness: _,
+                speed: _,
+            }
+            | Self::Wave {
+                colors: _,
+                brightness: _,
+                speed: _,
+                direction: _,
+            }
+            | Self::Rainbow {
+                brightness: _,
+                speed: _,
+                direction: _,
+            } => Ok(()),
         }
     }
 
@@ -136,10 +156,10 @@ impl Effect {
                 speed,
                 direction,
             } => {
-                let (palette, source) = match fill_palette(colors) {
-                    Some(palette) => (palette, Source::Palette),
-                    None => (current, Source::Generated),
-                };
+                let (palette, source) = fill_palette(colors)
+                    .map_or((current, Source::Generated), |palette| {
+                        (palette, Source::Palette)
+                    });
                 Lighting {
                     mode: Mode::Wave,
                     palette,

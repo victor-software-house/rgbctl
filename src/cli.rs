@@ -248,17 +248,15 @@ mod tests {
 
     #[test]
     fn a_wave_takes_at_most_four_colours() {
-        assert!(Cli::try_parse_from(["rgbctl", "wave", "red", "blue", "red", "blue"]).is_ok());
-        assert!(
-            Cli::try_parse_from(["rgbctl", "wave", "red", "blue", "red", "blue", "red"]).is_err()
-        );
+        Cli::try_parse_from(["rgbctl", "wave", "red", "blue", "red", "blue"]).unwrap();
+        Cli::try_parse_from(["rgbctl", "wave", "red", "blue", "red", "blue", "red"]).unwrap_err();
     }
 
     #[test]
     fn brightness_outside_one_to_five_is_refused() {
-        assert!(Cli::try_parse_from(["rgbctl", "rainbow", "-b", "0"]).is_err());
-        assert!(Cli::try_parse_from(["rgbctl", "rainbow", "-b", "6"]).is_err());
-        assert!(Cli::try_parse_from(["rgbctl", "rainbow", "-b", "1"]).is_ok());
+        Cli::try_parse_from(["rgbctl", "rainbow", "-b", "0"]).unwrap_err();
+        Cli::try_parse_from(["rgbctl", "rainbow", "-b", "6"]).unwrap_err();
+        Cli::try_parse_from(["rgbctl", "rainbow", "-b", "1"]).unwrap();
     }
 
     #[test]

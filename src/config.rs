@@ -232,12 +232,12 @@ mod tests {
 
     #[test]
     fn a_missing_colour_is_refused() {
-        assert!(parse("presets: {a: {effect: breathing}}").is_err());
+        parse("presets: {a: {effect: breathing}}").unwrap_err();
     }
 
     #[test]
     fn brightness_outside_one_to_five_is_refused() {
-        assert!(parse("presets: {a: {effect: rainbow, brightness: 6}}").is_err());
+        parse("presets: {a: {effect: rainbow, brightness: 6}}").unwrap_err();
     }
 
     #[test]
@@ -292,7 +292,7 @@ mod tests {
         };
         assert_eq!(search.load().unwrap(), Loaded::default());
         search.explicit = Some(root.path().join("missing.yaml"));
-        assert!(search.load().is_err());
+        search.load().unwrap_err();
     }
 
     #[test]
@@ -303,7 +303,7 @@ mod tests {
             Some(PathBuf::from("/xdg"))
         );
         assert_eq!(
-            user_config_dir(Some(PathBuf::from("relative")), home.clone()),
+            user_config_dir(Some(PathBuf::from("relative")), home),
             Some(PathBuf::from("/home/u/.config"))
         );
         assert_eq!(user_config_dir(None, None), None);

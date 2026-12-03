@@ -87,7 +87,7 @@ impl Present for Outcome {
                 persistence,
                 before,
                 after,
-                ..
+                effect: _,
             } => {
                 let verb = match persistence {
                     Persistence::Preview => "previewed",
